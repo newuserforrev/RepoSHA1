@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f6ef" />
+    <title>Daybreak — Alarm Clock</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <svg
+      class="icon-library"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+        />
+      </symbol>
+      <symbol id="bell" viewBox="0 0 24 24">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />
+      </symbol>
+      <symbol id="trash" viewBox="0 0 24 24">
+        <path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6" />
+      </symbol>
+    </svg>
+    <div class="shell">
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-icon"
+            ><svg><use href="#sun" /></svg></span
+          >Daybreak
+        </div>
+        <span class="local-label"
+          ><span class="status-dot"></span> LOCAL TIME</span
+        >
+      </header>
+      <main class="dashboard">
+        <section class="clock-card" aria-labelledby="clock-heading">
+          <div class="clock-heading">
+            <p class="eyebrow"><span></span> THE TIME NOW</p>
+            <h1 id="clock-heading">Clock</h1>
+          </div>
+          <div class="clock-frame" aria-hidden="true">
+            <svg class="clock-face" viewBox="0 0 360 360">
+              <circle class="dial-line" cx="180" cy="180" r="169" />
+              <g id="dial-marks"></g>
+              <g id="dial-numbers"></g>
+              <text class="dial-brand" x="180" y="126">DAYBREAK</text>
+              <line
+                id="hour-hand"
+                class="hour-hand"
+                x1="180"
+                y1="190"
+                x2="180"
+                y2="101"
+              />
+              <line
+                id="minute-hand"
+                class="minute-hand"
+                x1="180"
+                y1="195"
+                x2="180"
+                y2="69"
+              />
+              <line
+                id="second-hand"
+                class="second-hand"
+                x1="180"
+                y1="205"
+                x2="180"
+                y2="58"
+              />
+              <circle class="pin" cx="180" cy="180" r="7" />
+              <circle class="pin-core" cx="180" cy="180" r="2.5" />
+            </svg>
+          </div>
+          <div class="clock-readout">
+            <time id="digital-time"></time
+            ><span id="period" class="period"></span>
+          </div>
+          <p id="date" class="clock-date"></p>
+        </section>
+        <section class="alarm-card" aria-labelledby="alarms-heading">
+          <div class="alarm-heading">
+            <span class="alarm-icon"
+              ><svg aria-hidden="true"><use href="#bell" /></svg
+            ></span>
+            <div>
+              <p class="eyebrow">YOUR SCHEDULE</p>
+              <h2 id="alarms-heading">Alarms</h2>
+            </div>
+          </div>
+          <form id="alarm-form">
+            <div class="field-grid">
+              <label>Time<input type="time" id="alarm-time" required /></label>
+              <label
+                >Label <span>(optional)</span
+                ><input
+                  type="text"
+                  id="alarm-label"
+                  maxlength="48"
+                  placeholder="e.g. Wake up"
+              /></label>
+            </div>
+            <button class="primary" type="submit">
+              <svg aria-hidden="true"><use href="#plus" /></svg> Add alarm
+            </button>
+          </form>
+          <div class="list-heading">
+            <h3>Upcoming alarms</h3>
+            <span id="alarm-count"></span>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <svg aria-hidden="true"><use href="#bell" /></svg
+            ><strong>No alarms yet</strong
+            ><span>Set a time above to get started.</span>
+          </div>
+          <ul id="alarm-list" class="alarm-list"></ul>
+          <div class="sound-note">
+            <svg aria-hidden="true"><use href="#sound" /></svg>
+            <div>
+              <strong id="sound-status">Sound is off</strong>
+              <p>Keep this tab open and your device awake.</p>
+            </div>
+            <button id="enable-sound" type="button" aria-label="Enable sound">
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+          </div>
+          <p id="notice" class="notice" role="status" hidden></p>
+        </section>
+      </main>
+      <footer>
+        <span>DAYBREAK / ALARM CLOCK</span
+        ><span>Uses your device’s local time</span>
+      </footer>
+    </div>
+    <dialog
+      id="ring-dialog"
+      aria-labelledby="ring-title"
+      aria-describedby="ring-label"
+    >
+      <span class="alarm-icon"
+        ><svg aria-hidden="true"><use href="#bell" /></svg
+      ></span>
+      <h2 id="ring-title">Time’s up!</h2>
+      <p id="ring-label"></p>
+      <button id="ring-sound" type="button" hidden>Enable sound</button>
+      <div class="dialog-actions">
+        <button id="snooze" type="button">Snooze 5 min</button
+        ><button class="primary" id="dismiss" type="button" autofocus>
+          Dismiss
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

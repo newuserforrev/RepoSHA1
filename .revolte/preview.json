@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "port": 4173,
+  "install": [
+    {
+      "name": "Install npm dependencies",
+      "check": "test -x node_modules/.bin/vite",
+      "run": "npm ci"
+    }
+  ],
+  "build": [
+    {
+      "name": "Build alarm clock",
+      "run": "npm run build -- --outDir dist-preview"
+    }
+  ],
+  "start": "__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=4173-$REVOLTE_PREVIEW_DOMAIN npm start -- --host 0.0.0.0 --port $PORT --strictPort --outDir dist-preview"
+}

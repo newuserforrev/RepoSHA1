@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11161d" />
+    <title>Calculator</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main class="workspace">
+      <header class="intro">
+        <span class="badge"><span aria-hidden="true"></span> Everyday utility</span>
+        <h1>Calculator<span>.</span></h1>
+        <p>Quick math, right in your browser.</p>
+      </header>
+
+      <section class="calculator" aria-label="Calculator controls">
+        <div class="screen">
+          <div class="screen-label">Display</div>
+          <div class="expression" id="expression" aria-hidden="true"></div>
+          <output id="display" aria-label="Calculator display" aria-atomic="true">0</output>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button type="button" class="utility" data-key="Escape" aria-label="All clear">AC</button>
+          <button type="button" class="utility" data-key="Backspace" aria-label="Delete last digit">
+            ⌫
+          </button>
+          <button type="button" class="utility" data-key="sign" aria-label="Toggle sign">±</button>
+          <button type="button" class="operator" data-key="/" aria-label="Divide">÷</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" class="operator" data-key="*" aria-label="Multiply">×</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" class="operator" data-key="-" aria-label="Subtract">−</button>
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" class="operator" data-key="+" aria-label="Add">+</button>
+          <button type="button" class="zero" data-key="0">0</button>
+          <button type="button" data-key="." aria-label="Decimal point">.</button>
+          <button type="button" class="equals" data-key="=" aria-label="Equals">=</button>
+        </div>
+      </section>
+
+      <p class="shortcuts">
+        <kbd>Enter</kbd> to calculate <span aria-hidden="true">·</span> <kbd>Esc</kbd> to clear
+      </p>
+    </main>
+  </body>
+</html>

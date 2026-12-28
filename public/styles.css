@@ -1,0 +1,200 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  --background: #11161d;
+  --panel: #1b222c;
+  --screen: #10151c;
+  --key: #252e3b;
+  --utility: #303a48;
+  --operator: #39312d;
+  --line: #7d8ba0;
+  --text: #f4f6fa;
+  --muted: #aebaca;
+  --accent: #ffb17c;
+  --ink: #27170e;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --gap: 0.65rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: radial-gradient(ellipse at top, #253043, transparent 65%), var(--background);
+  color: var(--text);
+}
+
+.workspace {
+  width: min(100%, 26rem);
+}
+
+.intro {
+  margin-bottom: 1.55rem;
+  text-align: center;
+}
+
+.badge,
+.screen-label {
+  font: 600 0.72rem var(--mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.badge {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  color: var(--muted);
+}
+
+.badge span {
+  width: 0.4rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+h1 {
+  margin: 0.5rem 0 0.1rem;
+  font-size: clamp(2.45rem, 10vw, 3.45rem);
+  letter-spacing: -0.07em;
+  line-height: 1.1;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.intro p,
+.shortcuts {
+  color: var(--muted);
+}
+
+.intro p {
+  margin: 0.5rem 0 0;
+}
+
+.calculator {
+  padding: clamp(0.7rem, 4vw, 1.25rem);
+  border-radius: 1.55rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 1.5rem 3.5rem #080b1080;
+}
+
+.screen {
+  min-width: 0;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: var(--screen);
+}
+
+.screen-label,
+.expression {
+  color: var(--muted);
+}
+
+.expression {
+  min-height: 1.25rem;
+  margin-top: 0.35rem;
+  font: 0.82rem var(--mono);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+output {
+  display: block;
+  font: 600 clamp(1.85rem, 7vw, 3.1rem) / 1.13 var(--mono);
+  letter-spacing: -0.07em;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+output.compact {
+  font-size: clamp(1.1rem, 5vw, 2rem);
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+button {
+  min-height: 3.5rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--key);
+  color: var(--text);
+  font: 600 1.25rem var(--mono);
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.2);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.utility {
+  background: var(--utility);
+  font-size: 1rem;
+}
+
+.operator {
+  background: var(--operator);
+  color: var(--accent);
+}
+
+.operator[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+.equals {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.82rem;
+}
+
+kbd {
+  padding: 0.12rem 0.36rem;
+  border: 1px solid var(--line);
+  border-radius: 0.32rem;
+  font-family: var(--mono);
+  color: var(--text);
+  background: var(--panel);
+}

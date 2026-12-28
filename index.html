@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10131b">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main class="calculator" aria-label="Calculator">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">✳</div>
+        <div><p class="eyebrow">EVERYDAY TOOL</p><h1>Calculator</h1></div>
+        <span class="status-dot" aria-label="Ready"></span>
+      </header>
+      <section class="screen" aria-live="polite" aria-atomic="true">
+        <p id="expression" class="expression">&nbsp;</p>
+        <output id="display" class="display" aria-label="Result">0</output>
+      </section>
+      <section class="keys" aria-label="Calculator keys">
+        <button class="function" data-key="AC" aria-label="All clear">AC</button>
+        <button class="function" data-key="±" aria-label="Change sign">+/−</button>
+        <button class="function" data-key="%" aria-label="Percent">%</button>
+        <button class="operator" data-key="÷" aria-label="Divide">÷</button>
+        <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button class="operator" data-key="×" aria-label="Multiply">×</button>
+        <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button class="operator" data-key="−" aria-label="Subtract">−</button>
+        <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button class="operator" data-key="+" aria-label="Add">+</button>
+        <button class="zero" data-key="0">0</button><button data-key="." aria-label="Decimal point">.</button><button class="equals" data-key="=" aria-label="Equals">=</button>
+      </section>
+      <footer>Simple math, thoughtfully made <span>·</span> Use your keyboard too</footer>
+    </main>
+  </body>
+</html>

@@ -19,6 +19,7 @@ revolte:
             loadBalancerMode: shared
             variables:
               PORT: '8080'
+              trial: '#{Api_Key}'
     qa:
       branch: qa
       services:
